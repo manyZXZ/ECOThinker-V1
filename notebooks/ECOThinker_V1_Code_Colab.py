@@ -97,7 +97,11 @@ except Exception as exc:
 
 if HF_TOKEN:
     login(token=HF_TOKEN, add_to_git_credential=False)
-    print("Hugging Face:", HfApi(token=HF_TOKEN).whoami()["name"])
+    hf_identity = HfApi(token=HF_TOKEN).whoami()
+    if not HF_NAMESPACE:
+        HF_NAMESPACE = hf_identity["name"]
+        ADAPTER_REPO_ID = f"{HF_NAMESPACE}/ECOThinker-V1-Code-QLoRA"
+    print("Hugging Face:", hf_identity["name"])
 else:
     print("HF_TOKEN is absent; training is enabled and publication is disabled.")
 
