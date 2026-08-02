@@ -1,0 +1,10 @@
+ECOThinker V1
+Copyright 2026 ECOThinker contributors
+
+This product is designed to fine-tune Qwen/Qwen3.5-4B, published by the Qwen Team under the
+Apache License 2.0. The base model is not bundled in this source repository.
+
+This product uses Unsloth as a runtime dependency. Unsloth and its notebook repository are
+separate projects governed by their respective licenses. ECOThinker source files were written for
+this project and do not redistribute the Unsloth reference notebook.
+
