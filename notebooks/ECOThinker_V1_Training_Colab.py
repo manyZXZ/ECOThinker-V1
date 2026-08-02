@@ -435,14 +435,16 @@ PROBES = [
 
 def generate_answer(prompt, thinking=False):
     messages = [{"role": "user", "content": [{"type": "text", "text": prompt}]}]
-    inputs = processor.apply_chat_template(
+    # ProcessorMixin 5.2 warns that enable_thinking is not a processor
+    # argument. Apply it at the tokenizer chat-template layer, where Qwen's
+    # template defines the switch, then tokenize the rendered text.
+    rendered_prompt = processor.tokenizer.apply_chat_template(
         messages,
         add_generation_prompt=True,
-        tokenize=True,
-        return_dict=True,
-        return_tensors="pt",
+        tokenize=False,
         enable_thinking=thinking,
-    ).to("cuda")
+    )
+    inputs = processor(text=rendered_prompt, return_tensors="pt").to("cuda")
     with torch.inference_mode():
         output = model.generate(
             **inputs,

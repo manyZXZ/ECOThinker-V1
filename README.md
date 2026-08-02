@@ -69,6 +69,8 @@ Training data use conversational JSONL:
 
 See [docs/DATASET.md](docs/DATASET.md) for the full admission contract.
 
+The measured T4 pipeline run is documented in [docs/SMOKE_TEST.md](docs/SMOKE_TEST.md).
+
 ## Local validation
 
 The offline checks do not download model weights:
