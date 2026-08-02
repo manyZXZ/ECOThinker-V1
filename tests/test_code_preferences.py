@@ -1,4 +1,4 @@
-from scripts.make_code_preferences import mutate
+from ecothinker.code_preferences import mutate
 
 
 def test_mutation_is_deterministic_and_changes_one_bug_signal():

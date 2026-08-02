@@ -1,4 +1,4 @@
-from scripts.check_code_release import validate
+from ecothinker.code_release import validate
 
 
 def valid_report():

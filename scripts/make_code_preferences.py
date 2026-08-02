@@ -4,21 +4,10 @@
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
-import re
 from pathlib import Path
 
-MUTATIONS = (
-    (re.compile(r"(?<![<>=!])<=(?!=)"), "<"),
-    (re.compile(r"(?<![<>=!])>=(?!=)"), ">"),
-    (re.compile(r"\bTrue\b"), "False"),
-    (re.compile(r"\bFalse\b"), "True"),
-    (
-        re.compile(r"\breturn\s+([^\n]+)"),
-        "return None  # intentionally incorrect preference negative",
-    ),
-)
+from ecothinker.code_preferences import mutate
 
 
 def _text(message: dict) -> str:
@@ -26,16 +15,6 @@ def _text(message: dict) -> str:
     if isinstance(content, str):
         return content
     return "\n".join(item["text"] for item in content if item.get("type") == "text")
-
-
-def mutate(answer: str, record_id: str) -> str | None:
-    start = int(hashlib.sha256(record_id.encode()).hexdigest()[:8], 16) % len(MUTATIONS)
-    for offset in range(len(MUTATIONS)):
-        pattern, replacement = MUTATIONS[(start + offset) % len(MUTATIONS)]
-        mutated, count = pattern.subn(replacement, answer, count=1)
-        if count and mutated != answer:
-            return mutated
-    return None
 
 
 def parse_args() -> argparse.Namespace:
