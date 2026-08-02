@@ -107,6 +107,13 @@ try:
     HF_TOKEN = userdata.get("HF_TOKEN")
 except (ImportError, KeyError):
     HF_TOKEN = None
+except Exception as exc:
+    # Colab raises SecretNotFoundError when the optional secret has not been
+    # created and NotebookAccessError when access was not granted. Neither
+    # condition should block local training; they only disable publishing.
+    if exc.__class__.__name__ not in {"SecretNotFoundError", "NotebookAccessError"}:
+        raise
+    HF_TOKEN = None
 
 if HF_TOKEN:
     login(token=HF_TOKEN, add_to_git_credential=False)
@@ -524,4 +531,3 @@ if PUBLIC_RELEASE_CONFIRMATION:
     print("ECOThinker V1 adapter and merged model are now public.")
 else:
     print("Public release gate is closed.")
-
