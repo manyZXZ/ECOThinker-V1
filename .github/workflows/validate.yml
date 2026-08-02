@@ -17,5 +17,5 @@ jobs:
       - run: pytest
       - run: python scripts/validate_dataset.py data/sample_train.jsonl
       - run: python scripts/build_notebooks.py
-      - run: python -m py_compile notebooks/ECOThinker_V1_Training_Colab.py
+      - run: python -m compileall -q notebooks scripts src
       - run: git diff --exit-code -- notebooks/

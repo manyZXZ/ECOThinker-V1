@@ -1,0 +1,80 @@
+project:
+  display_name: ECOThinker V1 Code
+  base_model: Qwen/Qwen3.5-4B
+  training_model: unsloth/Qwen3.5-4B
+  release_model: ECOThinker-V1-Code
+  license: Apache-2.0
+  data_cutoff_target: 2026-08-02
+
+hardware:
+  platform: Google Colab
+  accelerator: NVIDIA T4
+  minimum_vram_gib: 14
+  paid_compute_required: false
+  checkpoint_backend: Google Drive
+
+data:
+  target_records: 6000
+  max_prompt_chars: 16000
+  max_answer_chars: 30000
+  sources:
+    - id: stindardlogic/code-generation-sft-100k
+      license: Apache-2.0
+      quota: 2500
+      revision: 95ee0d1b010202376dfd23c8aacb51f7b83e3f7b
+    - id: ise-uiuc/Magicoder-Evol-Instruct-110K
+      license: Apache-2.0
+      quota: 2000
+      revision: b0079beaa0361d82412520b873715bee59cc7dd4
+    - id: glaiveai/glaive-code-assistant-v3
+      license: Apache-2.0
+      quota: 1500
+      revision: 31a2e16324e6712f212d4361a768fc49295becff
+  excluded_benchmarks:
+    - HumanEval
+    - HumanEval+
+    - MBPP
+    - MBPP+
+    - SWE-bench
+    - LiveCodeBench
+
+training:
+  stage_1:
+    method: qlora_sft
+    max_sequence_length: 1024
+    epochs: 1
+    max_steps_per_session: 125
+    lora_rank: 32
+    lora_alpha: 64
+    learning_rate: 0.00008
+    per_device_batch_size: 1
+    gradient_accumulation_steps: 8
+    optimizer: adamw_8bit
+    scheduler: cosine
+    train_on_responses_only: true
+  stage_2:
+    method: dpo
+    preference_records: 1200
+    max_sequence_length: 768
+    max_steps_per_session: 75
+    beta: 0.1
+    learning_rate: 0.00002
+
+evaluation:
+  framework: EvalPlus
+  suites:
+    - HumanEval+
+    - MBPP+
+  compare_base_model: true
+  execute_generated_code_in_sandbox_only: true
+  public_release_requires:
+    humaneval_plus_pass_at_1_delta: 0.0
+    mbpp_plus_pass_at_1_delta: 0.0
+    no_security_regression: true
+
+release:
+  adapter_repo_suffix: ECOThinker-V1-Code-QLoRA
+  merged_repo_suffix: ECOThinker-V1-Code
+  default_private: true
+  public_confirmation: PUBLIC_RELEASE
+  block_unbenchmarked_release: true

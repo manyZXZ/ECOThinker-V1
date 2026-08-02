@@ -71,6 +71,15 @@ See [docs/DATASET.md](docs/DATASET.md) for the full admission contract.
 
 The measured T4 pipeline run is documented in [docs/SMOKE_TEST.md](docs/SMOKE_TEST.md).
 
+## Free coding edition
+
+`ECOThinker_V1_Code_Colab.ipynb` keeps the same `Qwen3.5-4B` base and adds a resumable coding
+curriculum for a free Colab T4. Its approved sources, per-session limits, preference stage, and
+release thresholds are versioned in `configs/ecothinker_code_t4.yaml`. See
+[docs/CODE_TRAINING.md](docs/CODE_TRAINING.md) for the data and evaluation policy.
+
+[![Open the coding curriculum in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/manyZXZ/ECOThinker-V1/blob/main/notebooks/ECOThinker_V1_Code_Colab.ipynb)
+
 ## Local validation
 
 The offline checks do not download model weights:
