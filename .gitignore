@@ -3,6 +3,7 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+.venv-local/
 dist/
 build/
 *.egg-info/
@@ -19,4 +20,3 @@ wandb/
 *.pt
 *.pth
 .DS_Store
-
