@@ -11,4 +11,3 @@ def test_mutation_is_deterministic_and_changes_one_bug_signal():
 
 def test_unmutable_answer_is_skipped():
     assert mutate("print('hello')", "record-2") is None
-

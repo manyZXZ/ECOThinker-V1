@@ -129,7 +129,12 @@ if not PROJECT_DIR.exists():
             str(PROJECT_DIR),
         ]
     )
+else:
+    subprocess.check_call(["git", "-C", str(PROJECT_DIR), "pull", "--ff-only"])
 subprocess.check_call([sys.executable, "-m", "pip", "install", "-q", "-e", str(PROJECT_DIR)])
+project_src = str(PROJECT_DIR / "src")
+if project_src not in sys.path:
+    sys.path.insert(0, project_src)
 
 CODE_DATASET = DATA_DIR / "code_train.jsonl"
 if SMOKE_TEST:
