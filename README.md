@@ -1,5 +1,8 @@
 # ECOThinker V1
 
+[![Open ECOThinker V1 in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/manyZXZ/ECOThinker-V1/blob/main/notebooks/ECOThinker_V1_Training_Colab.ipynb)
+[![CI](https://github.com/manyZXZ/ECOThinker-V1/actions/workflows/validate.yml/badge.svg)](https://github.com/manyZXZ/ECOThinker-V1/actions/workflows/validate.yml)
+
 ECOThinker V1 is an open-source, reproducible Google Colab pipeline for specializing
 `Qwen/Qwen3.5-4B` in climate, environmental literacy, energy efficiency, circular economy, and
 sustainability conversations in Turkish and English.
@@ -104,4 +107,3 @@ subject to the base model and included-data licenses documented in the final mod
 - Training runtime: [Unsloth](https://github.com/unslothai/unsloth)
 
 See [NOTICE](NOTICE) and [LICENSE](LICENSE).
-
