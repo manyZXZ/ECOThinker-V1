@@ -78,6 +78,9 @@ curriculum for a free Colab T4. Its approved sources, per-session limits, prefer
 release thresholds are versioned in `configs/ecothinker_code_t4.yaml`. See
 [docs/CODE_TRAINING.md](docs/CODE_TRAINING.md) for the data and evaluation policy.
 
+The measured coding-pipeline T4 run is recorded in
+[docs/CODE_SMOKE_TEST.md](docs/CODE_SMOKE_TEST.md).
+
 [![Open the coding curriculum in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/manyZXZ/ECOThinker-V1/blob/main/notebooks/ECOThinker_V1_Code_Colab.ipynb)
 
 ## Local validation
