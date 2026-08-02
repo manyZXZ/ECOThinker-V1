@@ -446,7 +446,7 @@ def generate_answer(prompt, thinking=False):
     with torch.inference_mode():
         output = model.generate(
             **inputs,
-            max_new_tokens=384,
+            max_new_tokens=96 if SMOKE_TEST else 384,
             do_sample=False,
             use_cache=True,
         )
